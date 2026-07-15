@@ -76,7 +76,7 @@ class LogisticRegressionFromScratch:
             # 不需要现在死记
             # 以后我们会推导为什么
             # ------------------------------
-            # 采用链式法则求dw和db
+            # 采用链式法则(chain rule)求dw和db
             # 依赖关系：L->p->z->w,b
             dw = (1 / n_samples) * np.dot(
                 X.T,
@@ -134,8 +134,11 @@ if __name__ == "__main__":
     #
     # 学习时间(小时)
     # ------------------------------
+    '''
+    uniform distribution
+    np.random.uniform(min,max,shape)
+    '''
     X = np.random.uniform(0, 10, (100, 1))
-
     # ------------------------------
     # 真正的规律
     #
@@ -150,8 +153,16 @@ if __name__ == "__main__":
 
     linear = X.squeeze() - 5
 
+    # linear.shape=(3,)
+    # linear[i]=X[i]-5
+    # 下面的“-2”用来控制曲线陡峭程度
     probability = 1 / (1 + np.exp(-2 * linear))
 
+    # 以下为什么不是probability>0.5? 
+    # 因为代码中写法更接近现实世界，不会过严格的边界划分
+    # 学习时间长的人通常更容易通过，但不是百分之百；学习时间短的人通常更难通过，也不是百分之百。
+    # astype作用是类型转换，“(probability > np.random.rand(100))”得到的是True或False
+    # astype把它们各自转化为1或0
     y = (probability > np.random.rand(100)).astype(int)
 
     print("Training Logistic Regression...")
